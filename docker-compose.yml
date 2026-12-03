@@ -4,8 +4,8 @@
 # Description: Monitoring and observability services - metrics, logs, dashboards
 # Author: Matt Barham
 # Created: 2026-02-12
-# Modified: 2026-10-02
-# Version: 1.0.3
+# Modified: 2026-12-03
+# Version: 1.0.4
 # Host: Your Server
 # ==============================================================================
 # Component: module: monitoring
@@ -282,6 +282,10 @@ services:
       - MINIO_LOKI_ACCESS_KEY=${MINIO_LOKI_ACCESS_KEY}
       - MINIO_LOKI_SECRET_KEY=${MINIO_LOKI_SECRET_KEY}
       - LOKI_WRITE_IP=${LOKI_WRITE_IP}
+      # Validate S3 response checksums only when an operation requires it. The
+      # default (when_supported) makes the AWS SDK log a WARN for every download
+      # of an object stored without a checksum, which can flood Loki's own logs.
+      - AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
 
     volumes:
       - ${APPDATA_DIR}/loki/config/:/etc/loki/:ro
