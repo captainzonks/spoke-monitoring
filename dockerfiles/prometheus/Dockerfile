@@ -4,8 +4,8 @@
 # Description: Prometheus with custom UID/GID for host filesystem permissions
 # Author: Matt Barham
 # Created: 2026-02-12
-# Modified: 2026-10-02
-# Version: 1.0.2
+# Modified: 2026-12-28
+# Version: 1.0.3
 # Host: Your Server
 # ==============================================================================
 # Type: Dockerfile
@@ -16,7 +16,7 @@
 # Security: custom user mapping for host filesystem permissions
 # ==============================================================================
 
-ARG CT_TAG=v3.16.0
+ARG CT_TAG=v3.17.0
 FROM prom/prometheus:${CT_TAG}
 
 ARG USER_ID
